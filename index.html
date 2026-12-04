@@ -228,6 +228,79 @@
       50% { transform: translateY(-13px) rotate(15deg); }
     }
 
+    /* SMALL FLOATING SOUNDTRACK CARD */
+    .music-card {
+      position: absolute;
+      z-index: 5;
+      top: 43%;
+      right: 34%;
+      width: 245px;
+      padding: 12px;
+      background: rgba(255, 249, 237, .98);
+      color: var(--dark);
+      border: 2px solid white;
+      border-radius: 17px;
+      box-shadow: 0 6px 18px rgba(0, 50, 70, .16);
+      transform: rotate(-3deg);
+    }
+
+    .music-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .music-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #ffd5e6;
+      color: var(--hot-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .music-info { text-align: left; }
+
+    .music-label {
+      color: var(--hot-pink);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .music-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .music-info span {
+      color: #71848a;
+      font-size: 9px;
+    }
+
+    .spotify-frame {
+      display: block;
+      width: 100%;
+      height: 80px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .music-instruction {
+      color: #71848a;
+      font-size: 9px;
+      text-align: center;
+      margin: 7px 0 0;
+    }
+
     /* MARQUEE */
     .marquee {
       background: var(--yellow);
@@ -248,84 +321,6 @@
     @keyframes scroll {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
-    }
-
-    /* ZARA'S SOUNDTRACK */
-    .music-section {
-      background: var(--cream);
-      padding: 35px 20px 10px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .music-card {
-      width: 350px;
-      max-width: 100%;
-      padding: 16px;
-      background: rgba(255, 249, 237, .98);
-      color: var(--dark);
-      border: 2px solid white;
-      border-radius: 20px;
-      box-shadow: 0 8px 25px rgba(0, 50, 70, .12);
-    }
-
-    .music-card-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 12px;
-    }
-
-    .music-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: #ffd5e6;
-      color: var(--hot-pink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      flex-shrink: 0;
-    }
-
-    .music-info { text-align: left; }
-
-    .music-label {
-      color: var(--hot-pink);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1.7px;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    .music-info h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 17px;
-      line-height: 1.2;
-    }
-
-    .music-info span {
-      color: #71848a;
-      font-size: 11px;
-    }
-
-    .spotify-frame {
-      display: block;
-      width: 100%;
-      height: 152px;
-      border: none;
-      border-radius: 12px;
-    }
-
-    .music-instruction {
-      color: #71848a;
-      font-size: 10px;
-      text-align: center;
-      letter-spacing: .5px;
-      margin: 10px 0 0;
-      line-height: 1.5;
     }
 
     /* INTRO */
@@ -592,8 +587,8 @@
       line-height: 1.8;
     }
 
-    /* MOBILE */
-    @media (max-width: 850px) {
+    /* TABLET */
+    @media (max-width: 1000px) {
       .bottle-grid { grid-template-columns: repeat(2, 1fr); }
 
       .edit-grid {
@@ -607,8 +602,14 @@
       }
 
       .edit-card:last-child { grid-column: span 2; }
+
+      .music-card {
+        right: 32%;
+        width: 220px;
+      }
     }
 
+    /* MOBILE */
     @media (max-width: 700px) {
       .zara-image {
         height: 55%;
@@ -618,6 +619,14 @@
       }
 
       .hero-content { padding: 45px 7% 200px; }
+
+      .music-card {
+        top: auto;
+        right: 4%;
+        bottom: 18px;
+        width: 225px;
+        transform: rotate(-2deg);
+      }
     }
 
     @media (max-width: 600px) {
@@ -634,8 +643,8 @@
       .brand { font-size: 14px; }
 
       .hero {
-        min-height: 590px;
-        height: 75vh;
+        min-height: 660px;
+        height: 82vh;
       }
 
       .hero h1 { font-size: 58px; }
@@ -657,8 +666,11 @@
         padding-top: 70px;
         padding-bottom: 70px;
       }
+    }
 
-      .music-section { padding-top: 28px; }
+    @media (max-width: 380px) {
+      .bottle-grid { grid-template-columns: 1fr; }
+      .music-card { width: 210px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -698,7 +710,6 @@
 
     <div class="hero-overlay"></div>
 
-    <!-- ZARA LARSSON IMAGE -->
     <img
       src="Zara%20Image.PNG"
       alt="Zara Larsson summer campaign image"
@@ -723,19 +734,8 @@
       <a href="#collection" class="button">Explore the collection</a>
     </div>
 
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee">
-    <div class="marquee-inner">
-      SUNSHINE ✦ GOOD MUSIC ✦ COLORFUL DAYS ✦ POOLSIDE MOMENTS ✦ YOUR SUMMER YOUR WAY ✦ SUNSHINE ✦ GOOD MUSIC ✦ COLORFUL DAYS ✦ POOLSIDE MOMENTS ✦ YOUR SUMMER YOUR WAY ✦
-    </div>
-  </div>
-
-  <!-- ZARA'S SUMMER SOUNDTRACK -->
-  <section class="music-section">
+    <!-- SMALL SPOTIFY CARD BESIDE ZARA -->
     <div class="music-card">
-
       <div class="music-card-top">
         <div class="music-icon">♫</div>
         <div class="music-info">
@@ -753,11 +753,18 @@
       </iframe>
 
       <p class="music-instruction">
-        ♡ Press play and enjoy the summer vibes ♡
+        ♡ Press play for summer vibes ♡
       </p>
-
     </div>
+
   </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-inner">
+      SUNSHINE ✦ GOOD MUSIC ✦ COLORFUL DAYS ✦ POOLSIDE MOMENTS ✦ YOUR SUMMER YOUR WAY ✦ SUNSHINE ✦ GOOD MUSIC ✦ COLORFUL DAYS ✦ POOLSIDE MOMENTS ✦ YOUR SUMMER YOUR WAY ✦
+    </div>
+  </div>
 
   <!-- INTRO -->
   <section class="intro">
