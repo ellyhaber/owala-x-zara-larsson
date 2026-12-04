@@ -97,7 +97,7 @@
       color: var(--hot-pink);
     }
 
-    /* HERO WITH FULL VIDEO BACKGROUND */
+    /* HERO */
     .hero {
       min-height: 660px;
       height: 82vh;
@@ -210,29 +210,80 @@
       transform: translateY(-3px);
     }
 
-    /* SPOTIFY MUSIC FEATURE */
-    .spotify-player {
-      margin-top: 25px;
-      max-width: 320px;
+    /* ZARA'S SOUNDTRACK CARD */
+    .music-card {
+      margin-top: 24px;
+      width: 320px;
+      max-width: 100%;
+      padding: 15px;
+      background: rgba(255, 249, 237, .96);
+      color: var(--dark);
+      border: 2px solid rgba(255,255,255,.8);
+      border-radius: 19px;
+      box-shadow: 0 8px 25px rgba(0, 50, 70, .18);
       position: relative;
       z-index: 5;
     }
 
-    .spotify-player p {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-      color: white;
-      text-transform: uppercase;
+    .music-card-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 12px;
     }
 
-    .spotify-player iframe {
+    .music-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #ffd5e6;
+      color: var(--hot-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .music-info {
+      text-align: left;
+    }
+
+    .music-info .music-label {
+      color: var(--hot-pink);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .music-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .music-info span {
+      color: #71848a;
+      font-size: 11px;
+    }
+
+    .music-instruction {
+      color: #71848a;
+      font-size: 10px;
+      text-align: center;
+      letter-spacing: .5px;
+      margin: 10px 0 0;
+      line-height: 1.5;
+    }
+
+    .spotify-frame {
       display: block;
-      width: 300px;
-      max-width: 100%;
-      border-radius: 12px;
+      width: 100%;
+      height: 80px;
       border: none;
+      border-radius: 12px;
     }
 
     .hero-star {
@@ -589,11 +640,7 @@
         padding: 45px 7% 200px;
       }
 
-      .spotify-player {
-        max-width: 270px;
-      }
-
-      .spotify-player iframe {
+      .music-card {
         width: 270px;
       }
     }
@@ -716,18 +763,30 @@
 
       <a href="#collection" class="button">Explore the collection</a>
 
-      <!-- SPOTIFY MUSIC PLAYER -->
-      <div class="spotify-player">
-        <p>♫ Your summer soundtrack — click to play ♡</p>
+      <!-- ZARA'S SUMMER SOUNDTRACK -->
+      <div class="music-card">
+
+        <div class="music-card-top">
+          <div class="music-icon">♫</div>
+
+          <div class="music-info">
+            <div class="music-label">Zara's Summer Soundtrack</div>
+            <h3>Midnight Sun ☀</h3>
+            <span>Zara Larsson</span>
+          </div>
+        </div>
 
         <iframe
-          src="https://open.spotify.com/embed/track/37UCSVSqiPGdR1DijOFyYY?theme=0"
-          width="300"
-          height="80"
-          style="border-radius: 12px; border: none;"
-          allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          class="spotify-frame"
+          src="https://open.spotify.com/embed/track/37UCSVSqiPGdR1DijOFyYY?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy">
         </iframe>
+
+        <p class="music-instruction">
+          ♡ Press play and enjoy the summer vibes ♡
+        </p>
+
       </div>
     </div>
   </section>
