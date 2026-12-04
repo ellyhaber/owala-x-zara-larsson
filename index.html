@@ -36,14 +36,9 @@ body {
   overflow-x: hidden;
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 /* ANNOUNCEMENT */
@@ -52,7 +47,7 @@ a {
   background: var(--dark);
   color: white;
   text-align: center;
-  padding: 11px;
+  padding: 10px;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -69,24 +64,14 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 19px 7%;
-  background: rgba(255,250,240,.94);
+  background: rgba(255,250,240,.96);
   backdrop-filter: blur(12px);
-}
-
-.logo {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--blue);
-}
-
-.logo span {
-  color: var(--pink);
 }
 
 nav {
   display: flex;
   gap: 30px;
+  align-items: center;
 }
 
 nav a {
@@ -101,166 +86,163 @@ nav a:hover {
   color: var(--pink);
 }
 
-.nav-button {
-  background: var(--pink);
-  color: white;
-  padding: 12px 21px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 900;
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
 }
 
-/* HERO WITH MOVING WATER */
+.logo span {
+  color: var(--pink);
+}
+
+/* HERO: FULL MOVING WATER BACKGROUND */
 
 .hero {
-  min-height: 680px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 75px 8%;
   position: relative;
+  min-height: 690px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(135deg, #a9eee8, #64d4dd 50%, #f9c9dc);
+  background: #159eae;
+  padding: 90px 9%;
 }
 
-/* VIDEO BACKGROUND */
+/* THE VIDEO COVERS THE ENTIRE HERO */
 
 .hero-video {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -2;
-  opacity: .85;
+  z-index: 0;
 }
 
-/* TURQUOISE AND PINK OVERLAY */
+/* COLOR OVERLAY FOR READABILITY */
 
-.hero::before {
-  content: "";
+.hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(183,238,228,.78),
-    rgba(8,126,152,.20),
-    rgba(245,140,175,.30)
-  );
-  z-index: -1;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 76, 94, .64) 0%,
+      rgba(8, 104, 123, .30) 58%,
+      rgba(8, 104, 123, .12) 100%
+    );
 }
 
-/* HERO TEXT */
+/* HERO CONTENT */
 
-.hero-text {
+.hero-content {
   position: relative;
   z-index: 2;
-  max-width: 570px;
+  max-width: 720px;
+  color: white;
 }
 
 .eyebrow {
-  color: #087e98;
-  text-transform: uppercase;
-  letter-spacing: 3px;
   font-size: 11px;
   font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.hero .eyebrow {
+  color: #fff3c8;
 }
 
 .hero h1 {
   font-family: 'Fredoka', sans-serif;
-  font-size: clamp(58px, 7vw, 98px);
-  line-height: .94;
+  font-size: clamp(65px, 9vw, 112px);
+  line-height: .93;
   letter-spacing: -3px;
-  color: #07566b;
-  margin: 22px 0;
+  margin: 25px 0;
+  text-shadow: 0 5px 25px rgba(0,0,0,.12);
 }
 
 .hero h1 span {
-  color: #e75f91;
+  color: #ffb4d0;
 }
 
-.hero-text p {
+.hero-content p {
   font-size: 17px;
   line-height: 1.8;
-  max-width: 450px;
-  margin-bottom: 30px;
+  max-width: 490px;
+  margin-bottom: 32px;
 }
 
 .button {
   display: inline-block;
-  background: #f17da5;
+  background: var(--pink);
   color: white;
   padding: 16px 27px;
   border-radius: 40px;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 1px;
-  box-shadow: 0 7px 0 #d75c89;
+  box-shadow: 0 6px 0 #d75c89;
   transition: .25s;
 }
 
 .button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 0 #d75c89;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 #d75c89;
 }
 
-/* HERO IMAGE */
+/* DECORATIVE HERO DETAILS */
 
-.hero-image {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-image img {
-  width: 100%;
-  max-width: 570px;
-  height: 500px;
-  object-fit: contain;
-  filter: drop-shadow(0 22px 22px #145d6530);
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,100% {
-    transform: translateY(0) rotate(2deg);
-  }
-  50% {
-    transform: translateY(-17px) rotate(-2deg);
-  }
-}
-
-/* FLOATING DECORATIONS */
-
-.star {
+.hero-star {
   position: absolute;
+  z-index: 2;
   color: white;
-  font-size: 38px;
+  font-size: 42px;
   animation: sparkle 2.5s infinite alternate;
+  pointer-events: none;
 }
 
-.star.one { top: 5%; right: 12%; }
-.star.two { bottom: 10%; left: 5%; animation-delay: 1s; }
-.star.three { top: 45%; right: 0; animation-delay: .5s; }
+.hero-star.one {
+  top: 15%;
+  right: 15%;
+}
+
+.hero-star.two {
+  bottom: 17%;
+  right: 27%;
+  animation-delay: .7s;
+}
+
+.hero-star.three {
+  top: 45%;
+  right: 7%;
+  animation-delay: 1.2s;
+}
 
 @keyframes sparkle {
-  to {
-    transform: scale(1.4) rotate(30deg);
+  from {
     opacity: .5;
+    transform: scale(.85) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2) rotate(25deg);
   }
 }
 
-/* MOVING TEXT */
+/* MOVING MARQUEE */
 
 .marquee {
   background: #fff0c4;
   padding: 18px 0;
   overflow: hidden;
   white-space: nowrap;
-  color: #087e98;
+  color: var(--blue);
   font-family: 'Fredoka', sans-serif;
   font-size: 21px;
   font-weight: 600;
@@ -282,11 +264,11 @@ nav a:hover {
   }
 }
 
-/* INTRO */
+/* COLLECTION INTRO */
 
 .intro {
   text-align: center;
-  padding: 100px 20px 45px;
+  padding: 95px 20px 45px;
 }
 
 .intro h2,
@@ -304,10 +286,10 @@ nav a:hover {
   color: #587078;
 }
 
-/* COLLECTION */
+/* FOUR BOTTLES */
 
 .collection {
-  padding: 45px 7% 105px;
+  padding: 45px 7% 100px;
 }
 
 .products {
@@ -380,70 +362,134 @@ nav a:hover {
 .product:nth-child(3) { --wash: #c9f0ed; }
 .product:nth-child(4) { --wash: #ffedb8; }
 
-/* INSTAGRAM CAMPAIGN GALLERY */
+/* SUMMER CAMPAIGN EDITORIAL SECTION
+   NO REPEATED BOTTLE PHOTOS */
 
-.instagram {
-  padding: 85px 7% 100px;
-  text-align: center;
+.summer-edit {
   background: #fff0f5;
+  padding: 95px 7% 105px;
 }
 
-.instagram h2 {
+.edit-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.edit-heading .eyebrow {
+  color: #b34e79;
+}
+
+.edit-heading h2 {
   font-family: 'Fredoka', sans-serif;
   color: #07566b;
-  font-size: clamp(40px, 5vw, 60px);
-  margin: 14px 0;
+  font-size: clamp(43px, 6vw, 68px);
+  margin: 15px 0;
 }
 
-.instagram-intro {
+.edit-heading p {
+  max-width: 560px;
+  margin: auto;
   color: #71858a;
   line-height: 1.8;
-  max-width: 550px;
-  margin: 0 auto 40px;
 }
 
-.instagram-grid {
+/* GRAPHIC CAMPAIGN TILES */
+
+.edit-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1.15fr .85fr 1fr;
+  grid-template-rows: 230px 230px;
   gap: 17px;
 }
 
-.instagram-post {
+.edit-tile {
   position: relative;
-  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 10px 25px #174b5a12;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: .3s;
 }
 
-.instagram-post img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: .4s;
+.edit-tile:hover {
+  transform: translateY(-6px) rotate(-.5deg);
 }
 
-.instagram-post:hover img {
-  transform: scale(1.08);
-}
-
-.instagram-post::after {
-  content: "✦";
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  color: white;
-  font-size: 23px;
-  text-shadow: 0 2px 8px #0005;
-}
-
-.instagram-caption {
-  margin-top: 30px;
-  color: #a44070;
-  font-size: 13px;
+.edit-tile .tile-small {
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.edit-tile h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.edit-tile p {
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 240px;
+}
+
+.tile-sun {
+  background: #ffda75;
+  color: #81512b;
+  grid-row: span 2;
+}
+
+.tile-sun .sun-art {
+  font-size: 105px;
+  line-height: 1.1;
+  margin: 20px 0;
+  animation: sunrotate 18s linear infinite;
+}
+
+@keyframes sunrotate {
+  to { transform: rotate(360deg); }
+}
+
+.tile-pink {
+  background: #f58caf;
+  color: white;
+}
+
+.tile-pink .music-art {
+  font-size: 65px;
+  margin-bottom: 10px;
+}
+
+.tile-blue {
+  background: #9ce5e4;
+  color: #07566b;
+}
+
+.tile-blue .water-art {
+  font-size: 67px;
+  margin-bottom: 10px;
+}
+
+.tile-lilac {
+  background: #ded2f7;
+  color: #655184;
+}
+
+.tile-lilac .sparkle-art {
+  font-size: 58px;
+  margin-bottom: 10px;
+}
+
+.tile-cream {
+  background: #fffaf0;
+  color: #b34e79;
+  border: 2px solid #f7d6e2;
 }
 
 /* CUSTOMIZATION */
@@ -501,7 +547,7 @@ nav a:hover {
   margin-top: 10px;
 }
 
-/* FINAL SECTION */
+/* FINAL CALL TO ACTION */
 
 .final {
   text-align: center;
@@ -549,30 +595,25 @@ footer p {
 
 @media(max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-text {
-    margin: auto;
-  }
-
-  .hero-text p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-image img {
-    height: 400px;
-    margin-top: 30px;
+    min-height: 620px;
+    padding: 75px 7%;
   }
 
   .products {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .instagram-grid {
+  .edit-grid {
     grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .edit-tile {
+    min-height: 220px;
+  }
+
+  .tile-sun {
+    grid-row: span 1;
   }
 
   .customize {
@@ -588,27 +629,34 @@ footer p {
 
 @media(max-width: 550px) {
   header {
-    flex-wrap: wrap;
-    gap: 15px;
     padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 13px;
   }
 
   nav {
-    width: 100%;
-    justify-content: center;
-    gap: 15px;
+    gap: 14px;
   }
 
   nav a {
     font-size: 10px;
   }
 
-  .hero {
-    padding: 65px 6%;
+  .logo {
+    font-size: 20px;
   }
 
-  .hero-image img {
-    height: 300px;
+  .hero {
+    min-height: 610px;
+    padding: 65px 7%;
+  }
+
+  .hero h1 {
+    font-size: 65px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
   }
 
   .products {
@@ -631,12 +679,16 @@ footer p {
     font-size: 18px;
   }
 
-  .instagram {
-    padding: 65px 5%;
+  .summer-edit {
+    padding: 70px 5%;
   }
 
-  .instagram-grid {
-    gap: 10px;
+  .edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-tile {
+    min-height: 210px;
   }
 
   footer {
@@ -645,21 +697,21 @@ footer p {
   }
 }
 
-/* REDUCE MOTION FOR ACCESSIBILITY */
+/* RESPECT REDUCED-MOTION SETTINGS */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-video {
     display: none;
   }
 
-  .hero-image img,
-  .star,
-  .marquee-track {
+  .hero-star,
+  .marquee-track,
+  .tile-sun .sun-art {
     animation: none;
   }
 
-  * {
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 }
 </style>
@@ -672,28 +724,32 @@ footer p {
 </div>
 
 <header>
-  <a href="#" class="logo">owala <span>×</span> zara</a>
-
   <nav>
     <a href="#collection">Collection</a>
-    <a href="#story">The vibe</a>
+    <a href="#summer-edit">The vibe</a>
     <a href="#customize">Customize</a>
   </nav>
 
-  <a href="#collection" class="nav-button">DIVE IN ↗</a>
+  <a href="#" class="logo">owala <span>×</span> zara larsson</a>
 </header>
 
 <main>
 
-<!-- HERO WITH MOVING WATER -->
+<!-- FULL BACKGROUND POOL WATER HERO -->
 
 <section class="hero">
 
-  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="1.png">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
     <source src="pool-water.mp4" type="video/mp4">
   </video>
 
-  <div class="hero-text">
+  <div class="hero-overlay"></div>
+
+  <span class="hero-star one">✦</span>
+  <span class="hero-star two">✧</span>
+  <span class="hero-star three">✳</span>
+
+  <div class="hero-content">
     <div class="eyebrow">Owala × Zara Larsson · Summer campaign concept</div>
 
     <h1>
@@ -712,14 +768,6 @@ footer p {
     </a>
   </div>
 
-  <div class="hero-image">
-    <span class="star one">✦</span>
-    <span class="star two">✿</span>
-    <span class="star three">✧</span>
-
-    <img src="1.png" alt="Owala summer collaboration campaign bottles">
-  </div>
-
 </section>
 
 <!-- MOVING TEXT -->
@@ -731,9 +779,9 @@ footer p {
   </div>
 </div>
 
-<!-- STORY -->
+<!-- COLLECTION INTRO -->
 
-<section class="intro" id="story">
+<section class="intro" id="collection">
 
   <div class="eyebrow">Four shades. Four moods. All you.</div>
 
@@ -748,15 +796,15 @@ footer p {
 
 </section>
 
-<!-- BOTTLE COLLECTION -->
+<!-- FOUR BOTTLES -->
 
-<section class="collection" id="collection">
+<section class="collection">
 
   <div class="products">
 
     <article class="product">
       <div class="product-photo">
-        <img src="6.png" alt="Pink Owala collaboration bottle">
+        <img src="6.png" alt="Golden Hour bottle design">
       </div>
       <h3>Golden Hour</h3>
       <p>Soft pink · sunset glow</p>
@@ -764,7 +812,7 @@ footer p {
 
     <article class="product">
       <div class="product-photo">
-        <img src="3.png" alt="Purple and blue Owala collaboration bottle">
+        <img src="3.png" alt="Afterglow bottle design">
       </div>
       <h3>Afterglow</h3>
       <p>Lavender · dreamy blue</p>
@@ -772,7 +820,7 @@ footer p {
 
     <article class="product">
       <div class="product-photo">
-        <img src="5.png" alt="Blue Owala collaboration bottle">
+        <img src="5.png" alt="Pool Party bottle design">
       </div>
       <h3>Pool Party</h3>
       <p>Ocean blue · bold energy</p>
@@ -780,7 +828,7 @@ footer p {
 
     <article class="product">
       <div class="product-photo">
-        <img src="4.png" alt="Yellow and orange Owala collaboration bottle">
+        <img src="4.png" alt="Hot Tropic bottle design">
       </div>
       <h3>Hot Tropic</h3>
       <p>Sunshine · golden swirl</p>
@@ -790,46 +838,62 @@ footer p {
 
 </section>
 
-<!-- INSTAGRAM-INSPIRED CAMPAIGN GALLERY -->
+<!-- SUMMER EDIT: ORIGINAL GRAPHIC CAMPAIGN CONTENT -->
 
-<section class="instagram" id="instagram">
+<section class="summer-edit" id="summer-edit">
 
-  <div class="eyebrow">A little summer on your feed</div>
+  <div class="edit-heading">
+    <div class="eyebrow">The mood. The music. The memories.</div>
 
-  <h2>The Summer Edit ✦</h2>
+    <h2>Summer, on repeat.</h2>
 
-  <p class="instagram-intro">
-    Poolside moments, colorful bottles, and summer energy.
-    Take a look at the Owala × Zara Larsson campaign.
-  </p>
-
-  <div class="instagram-grid">
-
-    <div class="instagram-post">
-      <img src="2.png" alt="Owala summer campaign social media graphic">
-    </div>
-
-    <div class="instagram-post">
-      <img src="1.png" alt="Owala summer bottle collection campaign">
-    </div>
-
-    <div class="instagram-post">
-      <img src="6.png" alt="Golden Hour pink bottle campaign">
-    </div>
-
-    <div class="instagram-post">
-      <img src="5.png" alt="Pool Party blue bottle campaign">
-    </div>
-
+    <p>
+      A little sunshine, a favorite song, and days that turn
+      into nights. This is what summer feels like.
+    </p>
   </div>
 
-  <div class="instagram-caption">
-    SUNSHINE · COLOR · GOOD ENERGY · REPEAT
+  <div class="edit-grid">
+
+    <div class="edit-tile tile-sun">
+      <div class="tile-small">Your summer state of mind</div>
+      <div class="sun-art">☀</div>
+      <h3>Chasing<br>the sunshine.</h3>
+      <p>Long days, warm nights, and nowhere else to be.</p>
+    </div>
+
+    <div class="edit-tile tile-pink">
+      <div class="music-art">♫</div>
+      <div class="tile-small">Soundtrack of the season</div>
+      <h3>Turn it up.</h3>
+      <p>Good music. Great energy. Repeat.</p>
+    </div>
+
+    <div class="edit-tile tile-blue">
+      <div class="water-art">〰</div>
+      <div class="tile-small">Poolside state of mind</div>
+      <h3>Make a splash.</h3>
+      <p>Cool water and carefree afternoons.</p>
+    </div>
+
+    <div class="edit-tile tile-lilac">
+      <div class="sparkle-art">✦ ✧ ✦</div>
+      <div class="tile-small">A little extra sparkle</div>
+      <h3>Be your own vibe.</h3>
+      <p>Color outside the lines and show your personality.</p>
+    </div>
+
+    <div class="edit-tile tile-cream">
+      <div class="tile-small">A reminder for summer</div>
+      <h3>More fun.<br>Less rules.</h3>
+      <p>Make memories that feel like your favorite song.</p>
+    </div>
+
   </div>
 
 </section>
 
-<!-- PERSONALIZATION -->
+<!-- CUSTOMIZATION -->
 
 <section class="customize" id="customize">
 
@@ -879,10 +943,8 @@ footer p {
 </main>
 
 <footer>
-  <strong>owala <span style="color:#f58caf">×</span> zara</strong>
-
+  <strong>owala <span style="color:#f58caf">×</span> zara larsson</strong>
   <p>Student campaign concept · Not an official collaboration or store</p>
-
   <p>Made for a summer state of mind ✦</p>
 </footer>
 
