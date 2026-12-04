@@ -110,7 +110,7 @@ nav a:hover {
   font-weight: 900;
 }
 
-/* HERO */
+/* HERO WITH MOVING WATER */
 
 .hero {
   min-height: 680px;
@@ -120,40 +120,38 @@ nav a:hover {
   padding: 75px 8%;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 80% 20%, #ffffff80, transparent 35%),
-    linear-gradient(135deg, #a9eee8, #64d4dd 50%, #f9c9dc);
+  isolation: isolate;
+  background: linear-gradient(135deg, #a9eee8, #64d4dd 50%, #f9c9dc);
 }
+
+/* VIDEO BACKGROUND */
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: .85;
+}
+
+/* TURQUOISE AND PINK OVERLAY */
 
 .hero::before {
   content: "";
   position: absolute;
-  width: 800px;
-  height: 800px;
-  border: 2px solid #ffffff55;
-  border-radius: 44%;
-  right: -230px;
-  bottom: -480px;
-  animation: water 12s linear infinite;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(183,238,228,.78),
+    rgba(8,126,152,.20),
+    rgba(245,140,175,.30)
+  );
+  z-index: -1;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  border: 2px solid #ffffff45;
-  border-radius: 46%;
-  right: -100px;
-  bottom: -350px;
-  animation: water 9s linear infinite reverse;
-}
-
-@keyframes water {
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* HERO TEXT */
 
 .hero-text {
   position: relative;
@@ -207,6 +205,8 @@ nav a:hover {
   box-shadow: 0 12px 0 #d75c89;
 }
 
+/* HERO IMAGE */
+
 .hero-image {
   position: relative;
   z-index: 2;
@@ -232,6 +232,8 @@ nav a:hover {
     transform: translateY(-17px) rotate(-2deg);
   }
 }
+
+/* FLOATING DECORATIONS */
 
 .star {
   position: absolute;
@@ -378,18 +380,70 @@ nav a:hover {
 .product:nth-child(3) { --wash: #c9f0ed; }
 .product:nth-child(4) { --wash: #ffedb8; }
 
-/* CAMPAIGN IMAGE */
+/* INSTAGRAM CAMPAIGN GALLERY */
 
-.campaign-image {
-  margin: 0 7% 100px;
-  border-radius: 30px;
-  overflow: hidden;
-  box-shadow: 0 15px 35px #174b5a15;
+.instagram {
+  padding: 85px 7% 100px;
+  text-align: center;
+  background: #fff0f5;
 }
 
-.campaign-image img {
+.instagram h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: #07566b;
+  font-size: clamp(40px, 5vw, 60px);
+  margin: 14px 0;
+}
+
+.instagram-intro {
+  color: #71858a;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto 40px;
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.instagram-post {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 10px 25px #174b5a12;
+}
+
+.instagram-post img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.instagram-post:hover img {
+  transform: scale(1.08);
+}
+
+.instagram-post::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: white;
+  font-size: 23px;
+  text-shadow: 0 2px 8px #0005;
+}
+
+.instagram-caption {
+  margin-top: 30px;
+  color: #a44070;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 /* CUSTOMIZATION */
@@ -447,7 +501,7 @@ nav a:hover {
   margin-top: 10px;
 }
 
-/* FINAL */
+/* FINAL SECTION */
 
 .final {
   text-align: center;
@@ -517,6 +571,10 @@ footer p {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .customize {
     grid-template-columns: 1fr;
     text-align: center;
@@ -573,14 +631,35 @@ footer p {
     font-size: 18px;
   }
 
-  .campaign-image {
-    margin-left: 4%;
-    margin-right: 4%;
+  .instagram {
+    padding: 65px 5%;
+  }
+
+  .instagram-grid {
+    gap: 10px;
   }
 
   footer {
     justify-content: center;
     text-align: center;
+  }
+}
+
+/* REDUCE MOTION FOR ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
+  .hero-image img,
+  .star,
+  .marquee-track {
+    animation: none;
+  }
+
+  * {
+    scroll-behavior: auto !important;
   }
 }
 </style>
@@ -606,9 +685,13 @@ footer p {
 
 <main>
 
-<!-- HERO -->
+<!-- HERO WITH MOVING WATER -->
 
 <section class="hero">
+
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="1.png">
+    <source src="pool-water.mp4" type="video/mp4">
+  </video>
 
   <div class="hero-text">
     <div class="eyebrow">Owala × Zara Larsson · Summer campaign concept</div>
@@ -707,11 +790,44 @@ footer p {
 
 </section>
 
-<!-- CAMPAIGN ARTWORK -->
+<!-- INSTAGRAM-INSPIRED CAMPAIGN GALLERY -->
 
-<div class="campaign-image">
-  <img src="2.png" alt="Owala summer campaign color and pattern inspiration">
-</div>
+<section class="instagram" id="instagram">
+
+  <div class="eyebrow">A little summer on your feed</div>
+
+  <h2>The Summer Edit ✦</h2>
+
+  <p class="instagram-intro">
+    Poolside moments, colorful bottles, and summer energy.
+    Take a look at the Owala × Zara Larsson campaign.
+  </p>
+
+  <div class="instagram-grid">
+
+    <div class="instagram-post">
+      <img src="2.png" alt="Owala summer campaign social media graphic">
+    </div>
+
+    <div class="instagram-post">
+      <img src="1.png" alt="Owala summer bottle collection campaign">
+    </div>
+
+    <div class="instagram-post">
+      <img src="6.png" alt="Golden Hour pink bottle campaign">
+    </div>
+
+    <div class="instagram-post">
+      <img src="5.png" alt="Pool Party blue bottle campaign">
+    </div>
+
+  </div>
+
+  <div class="instagram-caption">
+    SUNSHINE · COLOR · GOOD ENERGY · REPEAT
+  </div>
+
+</section>
 
 <!-- PERSONALIZATION -->
 
