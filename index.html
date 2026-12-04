@@ -134,9 +134,27 @@
 
     .hero-content {
       position: relative;
-      z-index: 2;
-      max-width: 750px;
+      z-index: 3;
+      max-width: 650px;
       padding: 60px 8%;
+    }
+
+    /* ZARA IMAGE */
+    .zara-image {
+      position: absolute;
+      z-index: 2;
+      right: 5%;
+      bottom: 0;
+      height: 92%;
+      max-width: 48%;
+      object-fit: contain;
+      object-position: bottom;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.12));
+      transition: transform .4s ease;
+    }
+
+    .zara-image:hover {
+      transform: scale(1.04);
     }
 
     .hero-kicker {
@@ -196,7 +214,7 @@
       position: absolute;
       color: var(--yellow);
       font-size: 45px;
-      z-index: 1;
+      z-index: 4;
       animation: float 4s ease-in-out infinite;
     }
 
@@ -534,6 +552,19 @@
       }
     }
 
+    @media (max-width: 700px) {
+      .zara-image {
+        height: 55%;
+        max-width: 65%;
+        right: -3%;
+        opacity: .85;
+      }
+
+      .hero-content {
+        padding: 45px 7% 200px;
+      }
+    }
+
     @media (max-width: 600px) {
       header {
         padding: 17px 5%;
@@ -556,10 +587,6 @@
       .hero {
         min-height: 590px;
         height: 75vh;
-      }
-
-      .hero-content {
-        padding: 45px 7%;
       }
 
       .hero h1 {
@@ -631,6 +658,13 @@
     </video>
 
     <div class="hero-overlay"></div>
+
+    <!-- ZARA LARSSON IMAGE -->
+    <img
+      src="Zara%20Image.PNG"
+      alt="Zara Larsson summer campaign image"
+      class="zara-image"
+    >
 
     <div class="hero-star star-one">✦</div>
     <div class="hero-star star-two">✧</div>
