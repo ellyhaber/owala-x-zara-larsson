@@ -210,6 +210,31 @@
       transform: translateY(-3px);
     }
 
+    /* SPOTIFY MUSIC FEATURE */
+    .spotify-player {
+      margin-top: 25px;
+      max-width: 320px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .spotify-player p {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .spotify-player iframe {
+      display: block;
+      width: 300px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: none;
+    }
+
     .hero-star {
       position: absolute;
       color: var(--yellow);
@@ -563,6 +588,14 @@
       .hero-content {
         padding: 45px 7% 200px;
       }
+
+      .spotify-player {
+        max-width: 270px;
+      }
+
+      .spotify-player iframe {
+        width: 270px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -682,6 +715,20 @@
       </p>
 
       <a href="#collection" class="button">Explore the collection</a>
+
+      <!-- SPOTIFY MUSIC PLAYER -->
+      <div class="spotify-player">
+        <p>♫ Your summer soundtrack — click to play ♡</p>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/37UCSVSqiPGdR1DijOFyYY?theme=0"
+          width="300"
+          height="80"
+          style="border-radius: 12px; border: none;"
+          allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
     </div>
   </section>
 
