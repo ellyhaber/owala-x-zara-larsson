@@ -4,95 +4,771 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Owala × Zara Larsson — Summer Looks Good on You</title>
+<title>Owala × Zara Larsson | Summer Looks Good on You</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#123b4b;--blue:#00a9c4;--pink:#f47da8;--cream:#fff9ee;--yellow:#ffd65e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}.announcement{background:#073f55;color:white;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
-header{position:relative;z-index:5;background:rgba(255,249,238,.94);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:18px 6%;border-bottom:1px solid rgba(18,59,75,.08)}
-.brand{font:700 29px Fredoka,sans-serif;letter-spacing:-1px}.brand span{color:#ed6e9c}
-nav{display:flex;gap:30px;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}nav a:hover{color:#e66c99}
-.menu-cta{background:var(--ink);color:white;padding:12px 19px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px}
-.hero{min-height:690px;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 7%;overflow:hidden;background:linear-gradient(125deg,#baf4ee 0%,#72dce4 48%,#fbd3db 100%)}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.55);border-radius:50%;width:650px;height:650px;right:-100px;top:40px;animation:orbit 22s linear infinite}
-.hero:after{width:850px;height:850px;right:-200px;top:-50px;animation-direction:reverse;opacity:.55}
-@keyframes orbit{to{transform:rotate(360deg)}}
-.hero-copy{position:relative;z-index:2;max-width:590px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:#087c91}
-h1,h2,h3{font-family:Fredoka,sans-serif}h1{font-size:clamp(58px,7vw,104px);line-height:.88;letter-spacing:-3px;margin:20px 0;color:#07485e}h1 em{font-style:normal;color:#e95f91}
-.hero-copy p{font-size:17px;line-height:1.8;max-width:420px;margin:24px 0 30px}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#fffaf0;padding:15px 23px;border-radius:40px;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:800;box-shadow:0 9px 25px #267b8430;transition:.25s}.pill:hover{transform:translateY(-4px);background:#fff}
-.hero-art{position:relative;z-index:2;display:flex;justify-content:center;align-items:center}.hero-art img{width:min(100%,570px);height:auto;border-radius:48% 48% 44% 44%;mix-blend-mode:multiply;filter:drop-shadow(0 25px 30px #176c6c30);transform:rotate(3deg);animation:heroFloat 5s ease-in-out infinite}
-@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-15px) rotate(-1deg)}}
-.spark{position:absolute;font-size:35px;animation:twinkle 2.5s ease-in-out infinite}.s1{top:6%;right:15%}.s2{bottom:10%;left:4%;animation-delay:.8s}.s3{top:48%;right:0;animation-delay:1.3s}@keyframes twinkle{50%{transform:scale(1.3) rotate(18deg)}}
-.marquee{background:#fff6dc;overflow:hidden;white-space:nowrap;padding:17px 0;color:#0c7286;font:600 21px Fredoka,sans-serif;letter-spacing:1px}.marquee-track{display:inline-block;animation:scroll 28s linear infinite}.marquee span{padding:0 27px}@keyframes scroll{to{transform:translateX(-50%)}}
-.intro{text-align:center;padding:95px 20px 45px}.intro h2{font-size:clamp(38px,5vw,62px);margin:12px 0;color:#07566b}.intro p{max-width:610px;margin:0 auto;line-height:1.8;color:#45636a}
-.collection{padding:35px 7% 100px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:white;border-radius:25px;padding:20px 17px 25px;text-align:center;box-shadow:0 12px 35px #1243540d;transition:.3s;position:relative;overflow:hidden}.product:hover{transform:translateY(-9px) rotate(-.5deg);box-shadow:0 20px 45px #12435418}.product .photo{height:310px;display:flex;align-items:center;justify-content:center;position:relative}.product .photo:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--wash);opacity:.8}.product img{height:285px;max-width:100%;object-fit:contain;position:relative;z-index:1;mix-blend-mode:multiply;filter:drop-shadow(0 13px 10px #234c4c20);transition:.45s}.product:hover img{transform:translateY(-8px) rotate(5deg) scale(1.04)}.product h3{font-size:23px;margin:13px 0 5px}.product p{font-size:12px;color:#698087;margin:0;letter-spacing:.5px}
-.product:nth-child(1){--wash:#d9d4ff}.product:nth-child(2){--wash:#ffe8a4}.product:nth-child(3){--wash:#b8f1ef}.product:nth-child(4){--wash:#ffd8df}
-.campaign-strip{margin:0 7% 95px;border-radius:30px;overflow:hidden;position:relative}.campaign-strip img{display:block;width:100%;height:auto}
-.custom{background:#f9dce5;padding:100px 7%;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;position:relative;overflow:hidden}.custom:after{content:"✦";position:absolute;font-size:280px;color:#ffffff45;right:3%;bottom:-100px}.custom h2{font-size:clamp(44px,5vw,70px);line-height:.98;color:#9e3d68;margin:15px 0}.custom p{line-height:1.8;max-width:470px}.custom-art{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;position:relative;z-index:1}.swatch{background:#fffaf2;border-radius:22px;padding:25px;text-align:center;font-size:34px;box-shadow:0 10px 25px #9e3d6812}.swatch small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-top:10px;color:#8c5870}
-.final{padding:100px 20px;text-align:center;background:linear-gradient(145deg,#a8eee8,#d9f6ed 55%,#fff0c6)}.final h2{font-size:clamp(42px,6vw,72px);color:#07566b;margin:15px 0}.final p{max-width:540px;margin:0 auto 24px;line-height:1.8}
-footer{background:#073f55;color:white;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.5px}footer strong{font:600 20px Fredoka,sans-serif}
-@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:75px}.hero-copy{margin:auto}.hero-copy p{margin-left:auto;margin-right:auto}.hero-art img{width:min(90%,500px);margin-top:35px}.products{grid-template-columns:repeat(2,1fr)}.custom{grid-template-columns:1fr}.custom-copy{text-align:center}.custom-copy p{margin-left:auto;margin-right:auto}}
-@media(max-width:560px){header{padding:15px 5%;flex-wrap:wrap;gap:14px}.brand{font-size:24px}nav{order:3;width:100%;justify-content:center;gap:16px;font-size:10px}.menu-cta{font-size:10px}.hero{min-height:auto;padding:65px 6% 50px}h1{letter-spacing:-2px}.products{grid-template-columns:1fr 1fr;gap:10px}.product{padding:12px 8px 18px}.product .photo{height:210px}.product img{height:195px}.product h3{font-size:18px}.product p{font-size:10px}.collection{padding-left:4%;padding-right:4%}.campaign-strip{margin-left:4%;margin-right:4%}.custom-art{gap:8px}.swatch{padding:20px 10px}footer{justify-content:center;text-align:center}}
+:root {
+  --blue: #087e98;
+  --dark: #123f52;
+  --pink: #f58caf;
+  --cream: #fffaf0;
+  --yellow: #ffda75;
+  --mint: #b7eee4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--dark);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 11px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 7%;
+  background: rgba(255,250,240,.94);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+.nav-button {
+  background: var(--pink);
+  color: white;
+  padding: 12px 21px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 75px 8%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 20%, #ffffff80, transparent 35%),
+    linear-gradient(135deg, #a9eee8, #64d4dd 50%, #f9c9dc);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border: 2px solid #ffffff55;
+  border-radius: 44%;
+  right: -230px;
+  bottom: -480px;
+  animation: water 12s linear infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border: 2px solid #ffffff45;
+  border-radius: 46%;
+  right: -100px;
+  bottom: -350px;
+  animation: water 9s linear infinite reverse;
+}
+
+@keyframes water {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 570px;
+}
+
+.eyebrow {
+  color: #087e98;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(58px, 7vw, 98px);
+  line-height: .94;
+  letter-spacing: -3px;
+  color: #07566b;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #e75f91;
+}
+
+.hero-text p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background: #f17da5;
+  color: white;
+  padding: 16px 27px;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 7px 0 #d75c89;
+  transition: .25s;
+}
+
+.button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 0 #d75c89;
+}
+
+.hero-image {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 570px;
+  height: 500px;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 22px #145d6530);
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-17px) rotate(-2deg);
+  }
+}
+
+.star {
+  position: absolute;
+  color: white;
+  font-size: 38px;
+  animation: sparkle 2.5s infinite alternate;
+}
+
+.star.one { top: 5%; right: 12%; }
+.star.two { bottom: 10%; left: 5%; animation-delay: 1s; }
+.star.three { top: 45%; right: 0; animation-delay: .5s; }
+
+@keyframes sparkle {
+  to {
+    transform: scale(1.4) rotate(30deg);
+    opacity: .5;
+  }
+}
+
+/* MOVING TEXT */
+
+.marquee {
+  background: #fff0c4;
+  padding: 18px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #087e98;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: move 28s linear infinite;
+}
+
+.marquee span {
+  padding: 0 30px;
+}
+
+@keyframes move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* INTRO */
+
+.intro {
+  text-align: center;
+  padding: 100px 20px 45px;
+}
+
+.intro h2,
+.section-title {
+  font-family: 'Fredoka', sans-serif;
+  color: #07566b;
+  font-size: clamp(38px, 5vw, 61px);
+  margin: 15px 0;
+}
+
+.intro p {
+  max-width: 620px;
+  margin: auto;
+  line-height: 1.9;
+  color: #587078;
+}
+
+/* COLLECTION */
+
+.collection {
+  padding: 45px 7% 105px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: white;
+  border-radius: 27px;
+  padding: 20px 16px 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px #174b5a10;
+  transition: .3s;
+  overflow: hidden;
+}
+
+.product:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px #174b5a20;
+}
+
+.product-photo {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-photo::before {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: var(--wash);
+}
+
+.product-photo img {
+  height: 270px;
+  width: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 12px 12px #183e4525);
+  transition: .35s;
+}
+
+.product:hover .product-photo img {
+  transform: translateY(-8px) rotate(4deg) scale(1.04);
+}
+
+.product h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 23px;
+  margin: 17px 0 5px;
+}
+
+.product p {
+  color: #71858a;
+  font-size: 12px;
+}
+
+.product:nth-child(1) { --wash: #ffdce7; }
+.product:nth-child(2) { --wash: #e5dafa; }
+.product:nth-child(3) { --wash: #c9f0ed; }
+.product:nth-child(4) { --wash: #ffedb8; }
+
+/* CAMPAIGN IMAGE */
+
+.campaign-image {
+  margin: 0 7% 100px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #174b5a15;
+}
+
+.campaign-image img {
+  width: 100%;
+  height: auto;
+}
+
+/* CUSTOMIZATION */
+
+.customize {
+  background: #f9d9e4;
+  padding: 100px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.customize h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(48px, 6vw, 75px);
+  color: #a44070;
+  line-height: .98;
+  margin: 18px 0;
+}
+
+.customize p {
+  max-width: 470px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.sticker {
+  background: #fffaf0;
+  border: 3px solid white;
+  padding: 26px 15px;
+  border-radius: 24px;
+  text-align: center;
+  font-size: 35px;
+  box-shadow: 0 8px 20px #9e3d6810;
+  transition: .3s;
+}
+
+.sticker:hover {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.sticker small {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  color: #965b75;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+/* FINAL */
+
+.final {
+  text-align: center;
+  padding: 110px 20px;
+  background: linear-gradient(135deg, #b8eee5, #d5f7e9, #fff0bf);
+}
+
+.final h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(45px, 6vw, 75px);
+  color: #07566b;
+  margin: 18px 0;
+}
+
+.final p {
+  max-width: 550px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+  background: #123f52;
+  color: white;
+  padding: 38px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 24px;
+}
+
+footer p {
+  font-size: 11px;
+  opacity: .8;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text {
+    margin: auto;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image img {
+    height: 400px;
+    margin-top: 30px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .customize {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .customize p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media(max-width: 550px) {
+  header {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 5%;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .products {
+    gap: 10px;
+  }
+
+  .product {
+    padding: 10px 8px 18px;
+  }
+
+  .product-photo {
+    height: 210px;
+  }
+
+  .product-photo img {
+    height: 190px;
+  }
+
+  .product h3 {
+    font-size: 18px;
+  }
+
+  .campaign-image {
+    margin-left: 4%;
+    margin-right: 4%;
+  }
+
+  footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="announcement">A little more color. A little more summer. ✦</div>
+
+<div class="announcement">
+  A little more color. A little more summer. ✦
+</div>
+
 <header>
-  <a class="brand" href="#">owala <span>×</span> zara</a>
-  <nav><a href="#collection">The collection</a><a href="#story">The vibe</a><a href="#customize">Make it yours</a></nav>
-  <a class="menu-cta" href="#collection">DIVE IN ↗</a>
+  <a href="#" class="logo">owala <span>×</span> zara</a>
+
+  <nav>
+    <a href="#collection">Collection</a>
+    <a href="#story">The vibe</a>
+    <a href="#customize">Customize</a>
+  </nav>
+
+  <a href="#collection" class="nav-button">DIVE IN ↗</a>
 </header>
+
 <main>
+
+<!-- HERO -->
+
 <section class="hero">
-  <div class="hero-copy">
+
+  <div class="hero-text">
     <div class="eyebrow">Owala × Zara Larsson · Summer campaign concept</div>
-    <h1>Summer looks<br><em>good on you.</em></h1>
-    <p>Make waves. Turn up the color. Meet a playful collection inspired by sun-soaked days, poolside playlists, and showing up as your most colorful self.</p>
-    <a class="pill" href="#collection">Explore the collection <span>↘</span></a>
+
+    <h1>
+      Summer looks<br>
+      <span>good on you.</span>
+    </h1>
+
+    <p>
+      Make waves. Turn up the color. Meet a playful collection
+      inspired by sun-soaked days, poolside playlists, and
+      showing up as your most colorful self.
+    </p>
+
+    <a href="#collection" class="button">
+      EXPLORE THE COLLECTION ↘
+    </a>
   </div>
-  <div class="hero-art">
-    <span class="spark s1">✦</span><span class="spark s2">✿</span><span class="spark s3">✧</span>
-    <img src="images/1.png" alt="Four colorful Owala collaboration bottle designs floating in turquoise pool water">
+
+  <div class="hero-image">
+    <span class="star one">✦</span>
+    <span class="star two">✿</span>
+    <span class="star three">✧</span>
+
+    <img src="1.png" alt="Owala summer collaboration campaign bottles">
   </div>
+
 </section>
-<div class="marquee"><div class="marquee-track"><span>MAKE A SPLASH ✦ FIND YOUR COLOR ✦ SUMMER ON REPEAT ✦ MAKE A SPLASH ✦ FIND YOUR COLOR ✦ SUMMER ON REPEAT ✦ </span><span>MAKE A SPLASH ✦ FIND YOUR COLOR ✦ SUMMER ON REPEAT ✦ MAKE A SPLASH ✦ FIND YOUR COLOR ✦ SUMMER ON REPEAT ✦ </span></div></div>
+
+<!-- MOVING TEXT -->
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>MAKE A SPLASH ✦ FIND YOUR COLOR ✦ SUMMER ON REPEAT ✦ </span>
+    <span>MAKE A SPLASH ✦ FIND YOUR COLOR ✦ SUMMER ON REPEAT ✦ </span>
+  </div>
+</div>
+
+<!-- STORY -->
+
 <section class="intro" id="story">
+
   <div class="eyebrow">Four shades. Four moods. All you.</div>
+
   <h2>Your summer, in full color.</h2>
-  <p>Inspired by the feeling of your favorite summer song and the colors of a perfect day by the water. Pick the bottle that matches your mood and make it part of your everyday soundtrack.</p>
+
+  <p>
+    Inspired by the feeling of your favorite summer song and
+    the colors of a perfect day by the water. Pick the bottle
+    that matches your mood and make it part of your everyday
+    soundtrack.
+  </p>
+
 </section>
+
+<!-- BOTTLE COLLECTION -->
+
 <section class="collection" id="collection">
+
   <div class="products">
-    <article class="product"><div class="photo"><img src="images/6.png" alt="Pink gradient Owala bottle"></div><h3>Golden Hour</h3><p>Soft pink · sunset glow</p></article>
-    <article class="product"><div class="photo"><img src="images/3.png" alt="Purple and blue Owala bottle"></div><h3>Afterglow</h3><p>Lavender · dreamy blue</p></article>
-    <article class="product"><div class="photo"><img src="images/5.png" alt="Turquoise checkerboard Owala bottle"></div><h3>Pool Party</h3><p>Ocean blue · bold energy</p></article>
-    <article class="product"><div class="photo"><img src="images/4.png" alt="Yellow and orange marbled Owala bottle"></div><h3>Hot Tropic</h3><p>Sunshine · golden swirl</p></article>
+
+    <article class="product">
+      <div class="product-photo">
+        <img src="6.png" alt="Pink Owala collaboration bottle">
+      </div>
+      <h3>Golden Hour</h3>
+      <p>Soft pink · sunset glow</p>
+    </article>
+
+    <article class="product">
+      <div class="product-photo">
+        <img src="3.png" alt="Purple and blue Owala collaboration bottle">
+      </div>
+      <h3>Afterglow</h3>
+      <p>Lavender · dreamy blue</p>
+    </article>
+
+    <article class="product">
+      <div class="product-photo">
+        <img src="5.png" alt="Blue Owala collaboration bottle">
+      </div>
+      <h3>Pool Party</h3>
+      <p>Ocean blue · bold energy</p>
+    </article>
+
+    <article class="product">
+      <div class="product-photo">
+        <img src="4.png" alt="Yellow and orange Owala collaboration bottle">
+      </div>
+      <h3>Hot Tropic</h3>
+      <p>Sunshine · golden swirl</p>
+    </article>
+
   </div>
+
 </section>
-<div class="campaign-strip"><img src="images/2.png" alt="Four colorful campaign-inspired bottle color and pattern banners"></div>
-<section class="custom" id="customize">
-  <div class="custom-copy">
+
+<!-- CAMPAIGN ARTWORK -->
+
+<div class="campaign-image">
+  <img src="2.png" alt="Owala summer campaign color and pattern inspiration">
+</div>
+
+<!-- PERSONALIZATION -->
+
+<section class="customize" id="customize">
+
+  <div>
     <div class="eyebrow">Your bottle. Your rules.</div>
+
     <h2>Make it<br>so you.</h2>
-    <p>It's more than picking a color. Imagine adding your own mix of playful stickers and little details to create a bottle that feels like you. A little sparkle, a little personality, a whole lot of summer.</p>
-    <a class="pill" href="#final">Make your mark ↗</a>
+
+    <p>
+      It's more than picking a color. Imagine adding your own
+      mix of playful stickers and little details to create a
+      bottle that feels like you. A little sparkle, a little
+      personality, and a whole lot of summer.
+    </p>
+
+    <a href="#final" class="button">MAKE YOUR MARK ✦</a>
   </div>
-  <div class="custom-art">
-    <div class="swatch">☀️<small>Sun chaser</small></div><div class="swatch">🫧<small>Poolside mood</small></div>
-    <div class="swatch">💖<small>Pink energy</small></div><div class="swatch">⭐<small>Pop of sparkle</small></div>
+
+  <div class="sticker-grid">
+    <div class="sticker">☀️<small>SUN CHASER</small></div>
+    <div class="sticker">🫧<small>POOL PARTY</small></div>
+    <div class="sticker">💖<small>PINK ENERGY</small></div>
+    <div class="sticker">⭐<small>MAIN CHARACTER</small></div>
+    <div class="sticker">🍒<small>SWEET SUMMER</small></div>
+    <div class="sticker">🦋<small>FREE SPIRIT</small></div>
   </div>
+
 </section>
+
+<!-- FINAL CALL TO ACTION -->
+
 <section class="final" id="final">
+
   <div class="eyebrow">Your summer soundtrack starts here</div>
+
   <h2>Make waves. Be you.</h2>
-  <p>Color outside the lines, take the long way to the water, and bring your own kind of energy wherever summer takes you.</p>
-  <a class="pill" href="#collection">Find your color ↑</a>
+
+  <p>
+    Color outside the lines, take the long way to the water,
+    and bring your own kind of energy wherever summer takes you.
+  </p>
+
+  <a href="#collection" class="button">FIND YOUR COLOR ↑</a>
+
 </section>
+
 </main>
-<footer><strong>owala <span style="color:#ff9cbd">×</span> zara</strong><span>Student campaign concept · Not an official collaboration or store</span><span>Made for a summer state of mind ✦</span></footer>
+
+<footer>
+  <strong>owala <span style="color:#f58caf">×</span> zara</strong>
+
+  <p>Student campaign concept · Not an official collaboration or store</p>
+
+  <p>Made for a summer state of mind ✦</p>
+</footer>
+
 </body>
 </html>
